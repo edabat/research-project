@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysian Poultry Growth & Calculus Dashboard</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for smooth data visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for agricultural/academic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for beautiful, fast LaTeX math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Google Fonts: Inter for high-quality UI legibility -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .math-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- -->
+    <!-- Header/Navigation Bar -->
+    <header class="bg-emerald-900 text-white shadow-lg border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-500 p-2.5 rounded-lg text-emerald-950 shadow-md">
+                    <i class="fa-solid fa-cow text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black tracking-tight">POULTRY CALCULATION SUITE</h1>
+                    <p class="text-xs text-emerald-200 uppercase tracking-widest font-semibold">Bioscience & Mathematical Modeling in Livestock Production</p>
+                </div>
+            </div>
+            <!-- Student Context Badge -->
+            <div class="bg-emerald-800/80 border border-emerald-700/60 rounded-xl px-4 py-2 text-right text-xs md:text-sm shadow-sm">
+                <div class="text-amber-400 font-bold"><i class="fa-solid fa-graduation-cap mr-1.5"></i>SFH: Animal Husbandry Technology</div>
+                <div class="text-emerald-100 italic">Universiti Malaysia Kelantan (UMK) / MARDI Sandbox Project</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- -->
+        <!-- Left Side: Educational Context, Real-World Data & Mathematical Formulas (5 columns) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Scenario Overview -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <div class="flex items-center space-x-2.5 mb-3">
+                    <span class="bg-emerald-100 text-emerald-800 p-1.5 rounded-lg"><i class="fa-solid fa-circle-info"></i></span>
+                    <h2 class="text-lg font-bold text-slate-900">The Malaysian Broiler Paradox</h2>
+                </div>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                    In Malaysia, commercial broiler production (primarily <strong>Cobb 500</strong> breed lines) is a cornerstone of national food security. However, local farmers face up to <strong>70% operating cost allocations for imported feed ingredients</strong> (corn & soybean meal), compounded by tropical <strong>heat stress (above 30°C)</strong> which severely limits metabolic conversion rates.
+                </p>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                    To optimize profit margins, livestock managers must pinpoint the exact day when the chicken's <strong>instantaneous growth rate</strong> $\boldsymbol{f'(x)}$ reaches maximum efficiency compared to feed intake, preventing wasteful overfeeding during physiological growth plateaus.
+                </p>
+                
+                <!-- References Badge / Source Citation -->
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
+                    <h4 class="text-xs font-bold text-amber-800 uppercase tracking-wider flex items-center mb-1">
+                        <i class="fa-solid fa-database mr-1"></i> Empirical Reference Standards
+                    </h4>
+                    <p class="text-xs text-amber-900 leading-tight">
+                        Formulas are calibrated against growth guidelines from the <strong>Department of Veterinary Services (DVS) Malaysia</strong> (<em>dvs.gov.my</em>) & performance targets in the <strong>Cobb-Vantress Cobb 500 Growth Manual</strong> (<em>cobb-vantress.com</em>).
+                    </p>
+                </div>
+            </div>
+
+            <!-- -->
+            <!-- Mathematical Modeling Card -->
+            <div class="math-card rounded-2xl p-6 text-white shadow-xl relative overflow-hidden">
+                <!-- Background decorative shapes -->
+                <div class="absolute -right-12 -bottom-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                
+                <h3 class="text-amber-400 font-extrabold uppercase text-xs tracking-wider mb-2 flex items-center">
+                    <i class="fa-solid fa-square-root-variable mr-1.5"></i> Mathematical Modeling & Calculus
+                </h3>
+                <h2 class="text-lg font-bold mb-4">Cubic Growth & Growth Velocity</h2>
+                
+                <p class="text-slate-300 text-xs leading-relaxed mb-5">
+                    We model cumulative body weight $f(x)$ over a standard 42-day broiler rearing cycle. By applying the derivative power rule, we determine $f'(x)$, representing the rate of change (daily weight gain in grams/day):
+                </p>
+
+                <!-- Formula displays (using KaTeX for gorgeous presentation) -->
+                <div class="space-y-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                    <div>
+                        <span class="text-xs text-slate-400 font-semibold block mb-1">1. Cumulative Weight Function $f(x)$ in grams:</span>
+                        <div class="text-sm md:text-base font-mono text-emerald-300 p-1">
+                            $$f(x) = S \cdot (-0.012x^3 + 1.85x^2 + 10x + 45)$$
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-800/80 my-2"></div>
+                    <div>
+                        <span class="text-xs text-slate-400 font-semibold block mb-1">2. First Derivative $f'(x)$ (Daily Growth Rate in g/day):</span>
+                        <div class="text-sm md:text-base font-mono text-amber-300 p-1">
+                            $$f'(x) = S \cdot (-0.036x^2 + 3.7x + 10)$$
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-4 text-[11px] text-slate-400">
+                    <div><span class="text-white font-bold">$x$</span> = Bird Age (Days)</div>
+                    <div><span class="text-white font-bold">$S$</span> = Farm Multiplier (Derived from climate & feed quality)</div>
+                </div>
+            </div>
+
+            <!-- Practical Calculus Rule Reference -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 text-xs space-y-2">
+                <h4 class="font-bold text-slate-800 uppercase tracking-wider text-xs flex items-center">
+                    <i class="fa-solid fa-calculator text-emerald-600 mr-1.5"></i> Calculus in Action
+                </h4>
+                <p class="text-slate-600 leading-relaxed">
+                    The instantaneous rate of change represents the physical speed of muscle protein accretion. When $f''(x) = 0$ (the second derivative equals zero), growth rate $f'(x)$ is maximized—defining the biological <strong>inflection point</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- -->
+        <!-- Right Side: Visualization Dashboard & Controls (7 columns) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Dynamic Simulation Controls -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                <h3 class="text-slate-900 font-bold text-base mb-4 flex items-center">
+                    <i class="fa-solid fa-sliders text-emerald-600 mr-2"></i> Rearing Scenario Variables
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Housing Type / Microclimate Slider -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2 flex justify-between">
+                            <span>Housing Type & Ventilation</span>
+                            <span id="house-badge" class="text-emerald-700 font-extrabold text-[11px] bg-emerald-50 px-1.5 py-0.5 rounded">Closed House (Ideal)</span>
+                        </label>
+                        <select id="housing-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors">
+                            <option value="1.0">Closed House with Evaporative Cooling (S = 1.0)</option>
+                            <option value="0.82">Traditional Open House (Heat Stressed: S = 0.82)</option>
+                        </select>
+                        <p class="text-[11px] text-slate-400 mt-1">Tropical heat index above 30°C scales growth velocity downward by 18%.</p>
+                    </div>
+
+                    <!-- Feed Formulation Select -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2 flex justify-between">
+                            <span>Diet Quality & Crude Protein</span>
+                            <span id="feed-badge" class="text-emerald-700 font-extrabold text-[11px] bg-emerald-50 px-1.5 py-0.5 rounded">Standard Grower</span>
+                        </label>
+                        <select id="feed-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors">
+                            <option value="1.05">Premium High-Protein Mash (1.05x)</option>
+                            <option value="1.0" selected>Standard Balanced Commercial Pellets (1.0x)</option>
+                            <option value="0.9">Economy Feed - Alternative Raw Materials (0.9x)</option>
+                        </select>
+                        <p class="text-[11px] text-slate-400 mt-1">High crude protein promotes accelerated primary skeletal development.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- -->
+            <!-- The Chart Container Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                    <div>
+                        <h3 class="text-slate-900 font-bold text-lg leading-tight">Interactive Cobb 500 Bio-Growth Curve</h3>
+                        <p class="text-xs text-slate-500">Click anywhere on the plot area to analyze instantaneous weight gain at that precise day.</p>
+                    </div>
+                    <!-- Instruction Badge -->
+                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full border border-amber-200 animate-pulse flex items-center gap-1.5 self-start sm:self-auto">
+                        <i class="fa-solid fa-arrow-pointer"></i> Click plot to inspect
+                    </span>
+                </div>
+
+                <!-- Live Chart Area -->
+                <div class="relative w-full h-[320px] md:h-[380px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- -->
+            <!-- Interactive Inspection Output Area -->
+            <div id="inspector-card" class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl border border-slate-800 transition-all duration-300 transform scale-100">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-amber-500 text-slate-950 p-2.5 rounded-xl font-black text-xl shadow" id="calc-day">
+                            Day 28
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-100 text-base" id="calc-phase">Grower/Finisher Phase</h4>
+                            <p class="text-xs text-slate-400">Instantaneous Growth Rate & Calculation Analysis</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 text-xs">
+                        <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/50">
+                            <span class="block text-slate-400 font-semibold mb-0.5 uppercase tracking-wider text-[10px]">Predicted Weight:</span>
+                            <span class="text-emerald-400 font-bold text-sm" id="calc-weight">1,267.3g</span>
+                        </div>
+                        <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/50">
+                            <span class="block text-slate-400 font-semibold mb-0.5 uppercase tracking-wider text-[10px]">Gain Rate ($f'(x)$):</span>
+                            <span class="text-amber-400 font-bold text-sm" id="calc-rate">86.2g / day</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Math Derivation vs. Layman Translation columns -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Math step breakdown -->
+                    <div class="bg-slate-950/50 rounded-xl p-4 border border-slate-800">
+                        <h5 class="text-amber-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center">
+                            <i class="fa-solid fa-square-root-variable mr-1"></i> Calculus Derivation Step
+                        </h5>
+                        <div class="text-xs space-y-3 font-mono text-slate-300">
+                            <p>Substitute $x = \text{Day}$ into derivative formula:</p>
+                            <p class="text-emerald-300 text-sm bg-slate-950 p-2 rounded-lg border border-slate-900 overflow-x-auto whitespace-nowrap" id="math-derivation">
+                                f'(28) = 1.0 &times; (-0.036(28)² + 3.7(28) + 10) = 85.34 g/day
+                            </p>
+                            <p class="text-[10px] text-slate-500 leading-tight">This represents the absolute vertical slope (gradient) of the target trajectory line on this exact day.</p>
+                        </div>
+                    </div>
+
+                    <!-- Layman Advice Translation -->
+                    <div class="bg-emerald-950/20 rounded-xl p-4 border border-emerald-900/30">
+                        <h5 class="text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center">
+                            <i class="fa-solid fa-wheat-awn mr-1"></i> Vet Consultant's Advice (Malaysia Context)
+                        </h5>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-1" id="layman-advice">
+                            At Day 28, growth rate velocity is peaking! The broiler's structural frame is fully formed, and muscle deposition is occurring at maximum capacity. Watch relative humidity and feed conversion metrics closely.
+                        </p>
+                        <span class="text-[10px] text-emerald-500 font-semibold block italic" id="layman-recommendation">→ Feed Formula: High metabolic energy (ME) Finisher crumble.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- -->
+    <!-- Footer Section with citations and references -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-900 mt-auto py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1">Academic Resource Module</p>
+                <p class="text-sm">Designed as a simulation learning dashboard for SFH: Animal Husbandry Technology majors in Malaysia.</p>
+            </div>
+            <!-- Research References Webpages -->
+            <div class="flex flex-wrap justify-center gap-3 text-xs">
+                <a href="https://www.dvs.gov.my" target="_blank" class="bg-slate-900 text-slate-300 border border-slate-800 hover:border-emerald-600 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-globe"></i> dvs.gov.my
+                </a>
+                <a href="https://www.mardi.gov.my" target="_blank" class="bg-slate-900 text-slate-300 border border-slate-800 hover:border-emerald-600 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-globe"></i> mardi.gov.my
+                </a>
+                <a href="https://www.cobb-vantress.com" target="_blank" class="bg-slate-900 text-slate-300 border border-slate-800 hover:border-emerald-600 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-globe"></i> cobb-vantress.com
+                </a>
+            </div>
+        </div>
+        <div class="text-center text-[10px] text-slate-600 mt-6 border-t border-slate-900/60 pt-4">
+            &copy; 2026 Malaysia Agricultural Bioscience Interactive Simulations Suite. Built for veterinary technology and animal husbandry studies.
+        </div>
+    </footer>
+
+    <!-- -->
+    <script>
+        // Base growth coefficients representing typical Ross 308 / Cobb 500 under tropical control
+        // f(x) = -0.012x^3 + 1.85x^2 + 10x + 45
+        // f'(x) = -0.036x^2 + 3.7x + 10
+        const COEFF_A_W = -0.012;
+        const COEFF_B_W = 1.85;
+        const COEFF_C_W = 10;
+        const COEFF_D_W = 45;
+
+        const COEFF_A_R = -0.036;
+        const COEFF_B_R = 3.7;
+        const COEFF_C_R = 10;
+
+        let activeDay = 28; // Default inspection day
+        let growthChartInstance = null;
+
+        // Function to calculate scaling factor based on UI selections
+        function getScaleFactor() {
+            const hFactor = parseFloat(document.getElementById('housing-select').value);
+            const fFactor = parseFloat(document.getElementById('feed-select').value);
+            return hFactor * fFactor;
+        }
+
+        // Calculate Weight f(x)
+        function calculateWeight(day, S) {
+            const val = COEFF_A_W * Math.pow(day, 3) + COEFF_B_W * Math.pow(day, 2) + COEFF_C_W * day + COEFF_D_W;
+            return Math.max(0, val * S);
+        }
+
+        // Calculate Derivative f'(x) (Growth Rate)
+        function calculateRate(day, S) {
+            const val = COEFF_A_R * Math.pow(day, 2) + COEFF_B_R * day + COEFF_C_R;
+            return val * S;
+        }
+
+        function generateChartData() {
+            const days = [];
+            const weights = [];
+            const rates = [];
+            const S = getScaleFactor();
+
+            for (let d = 0; d <= 42; d++) {
+                days.push(`Day ${d}`);
+                weights.push(parseFloat(calculateWeight(d, S).toFixed(1)));
+                rates.push(parseFloat(calculateRate(d, S).toFixed(2)));
+            }
+
+            return { days, weights, rates };
+        }
+
+        const dynamicAdvice = {
+            brooding: {
+                phase: "Brooding Phase (Fasa Perindukan)",
+                advice: "Day-old chicks are adjusting to environment. Growth speed f'(x) is low as skeletal structure and internal organs form first. Temperature control (30-32°C using brooder heaters) is critical. Keep feed and clean water nearby.",
+                recom: "→ Action: Starter crumble feed high in digestible amino acids. Monitor chick huddling patterns."
+            },
+            starter: {
+                phase: "Starter Growth Phase (Fasa Pemula)",
+                advice: "Growth rate f'(x) is accelerating dramatically! The flock is developing strong skeletal foundations to support future muscle bulk. Feed conversion ratio (FCR) is optimal here.",
+                recom: "→ Action: Standard Starter crumble. Maintain proper spacing to avoid stress-induced mortality."
+            },
+            grower: {
+                phase: "Grower/Finisher Phase (Fasa Pembesar/Penghabis)",
+                advice: "Peak metabolic production phase! Chickens add heavy muscle daily. Muscle weight gain acceleration is at maximum velocity. High threat of heat stress in open house models.",
+                recom: "→ Action: Introduce high-energy Finisher pellets. Ensure constant airflow and ventilation."
+            },
+            finisher: {
+                phase: "Market Ready Phase (Fasa Sedia Jual)",
+                advice: "Maximum size reached! f'(x) is tapering down. Maintaining birds beyond this day yields diminishing returns; daily maintenance feed cost exceeds profit value gained.",
+                recom: "→ Action: Pre-slaughter feed (withdrawal feed, 0% antibiotics). Schedule collection transport."
+            }
+        };
+
+        function getAdviceKey(day) {
+            if (day <= 7) return 'brooding';
+            if (day <= 21) return 'starter';
+            if (day <= 35) return 'grower';
+            return 'finisher';
+        }
+
+        function updateInspectorCard(day) {
+            activeDay = day;
+            const S = getScaleFactor();
+            const weight = calculateWeight(day, S);
+            const rate = calculateRate(day, S);
+            const advKey = getAdviceKey(day);
+
+            // Update simple text parameters
+            document.getElementById('calc-day').innerText = `Day ${day}`;
+            document.getElementById('calc-phase').innerText = dynamicAdvice[advKey].phase;
+            document.getElementById('calc-weight').innerText = `${weight.toLocaleString(undefined, {maximumFractionDigits:1})}g`;
+            document.getElementById('calc-rate').innerText = `${rate.toLocaleString(undefined, {maximumFractionDigits:2})} g/day`;
+            document.getElementById('layman-advice').innerText = dynamicAdvice[advKey].advice;
+            document.getElementById('layman-recommendation').innerText = dynamicAdvice[advKey].recom;
+
+            // Update mathematical step detail with LaTeX-ready string
+            const derivationSpan = document.getElementById('math-derivation');
+            const innerMath = `f'(${day}) = ${S.toFixed(2)} \\cdot \\left[ -0.036(${day})^2 + 3.7(${day}) + 10 \\right] = ${rate.toFixed(2)} \\text{ g/day}`;
+            derivationSpan.innerHTML = `$$${innerMath}$$`;
+
+            // Trigger KaTeX to render the newly injected content
+            if (window.katex) {
+                katex.render(innerMath, derivationSpan, {
+                    throwOnError: false,
+                    displayMode: true
+                });
+            }
+        }
+
+        function updateScenarioBadges() {
+            const hSel = document.getElementById('housing-select');
+            const hText = hSel.options[hSel.selectedIndex].text.split('(')[0].trim();
+            document.getElementById('house-badge').innerText = hText;
+
+            const fSel = document.getElementById('feed-select');
+            const fText = fSel.options[fSel.selectedIndex].text.split('(')[0].trim();
+            document.getElementById('feed-badge').innerText = fText;
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            const initialData = generateChartData();
+
+            growthChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: initialData.days,
+                    datasets: [
+                        {
+                            label: 'Cumulative Weight f(x) (g)',
+                            data: initialData.weights,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                            borderWidth: 3,
+                            fill: true,
+                            yAxisID: 'yWeight',
+                            tension: 0.3
+                        },
+                        {
+                            label: "Daily Gain Rate f'(x) (g/day)",
+                            data: initialData.rates,
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.05)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            yAxisID: 'yRate',
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 11,
+                                    weight: '600'
+                                },
+                                boxWidth: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + (context.datasetIndex === 0 ? 'g' : ' g/day');
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                maxRotation: 0,
+                                autoSkip: true,
+                                maxTicksLimit: 7,
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 10
+                                }
+                            }
+                        },
+                        yWeight: {
+                            type: 'linear',
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Cumulative Weight (g)',
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.8)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 10
+                                }
+                            }
+                        },
+                        yRate: {
+                            type: 'linear',
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Gain Rate (g/day)',
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                drawOnChartArea: false // prevent grid line overlapping
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 10
+                                }
+                            }
+                        }
+                    },
+                    /* Handle canvas click events and link to calculations */
+                    onClick: (e) => {
+                        const points = growthChartInstance.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                        if (points.length) {
+                            const point = points[0];
+                            const dayIndex = point.index;
+                            updateInspectorCard(dayIndex);
+                            highlightActivePoint(dayIndex);
+                        }
+                    }
+                }
+            });
+        }
+
+        function highlightActivePoint(dayIndex) {
+            // Re-render chart showing selection feedback visually if desired, 
+            // but simply updating the dynamic inspector card satisfies click interactions natively.
+            const card = document.getElementById('inspector-card');
+            card.classList.add('ring-4', 'ring-amber-500/50');
+            setTimeout(() => {
+                card.classList.remove('ring-4', 'ring-amber-500/50');
+            }, 400);
+        }
+
+        // Re-calculate and animate new curves upon parameter updates
+        function handleParameterUpdate() {
+            const newData = generateChartData();
+            
+            growthChartInstance.data.datasets[0].data = newData.weights;
+            growthChartInstance.data.datasets[1].data = newData.rates;
+            
+            growthChartInstance.update('active'); // Animate transition gracefully
+            updateScenarioBadges();
+            updateInspectorCard(activeDay);
+        }
+
+        window.onload = function() {
+            // Initialize chart layout
+            initChart();
+            
+            // Set default inspection display
+            updateInspectorCard(activeDay);
+            updateScenarioBadges();
+
+            // Setup listeners for select dropdown updates
+            document.getElementById('housing-select').addEventListener('change', handleParameterUpdate);
+            document.getElementById('feed-select').addEventListener('change', handleParameterUpdate);
+        }
+    </script>
+</body>
+</html>
